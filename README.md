@@ -194,17 +194,17 @@ npm run dev      # http://127.0.0.1:5173，/api 已代理到 8080
 
 - 分支：`main`；提交总数 27 次（2026-11-23 至 2026-12-18），按“脚本 → 后端模块 → 前端页面 → 文档”推进，
   提交信息遵循 `feat/ fix/ docs/ test/ chore` 前缀并写明模块与要点；
-- 版本标签：`v1.0.0`（12-18 交付冻结）；
-- 远程仓库：**未创建**。本地仓库即为完整历史，交付包内已包含 `.git` 目录；
-- 创建远程并推送（以 Gitee / GitHub 为例，命令相同）：
+- 版本标签：`v1.0.0`（12-18 首次交付冻结）、`v1.1.0`（补齐智能刷题并同步文档）；
+- 远程仓库：**https://github.com/2006655/online-exam-system**（公开仓库，教师无需账号即可访问；`main` 分支 27 次提交与
+  `v1.0.0`、`v1.1.0` 两个标签均已推送，远程 HEAD 与标签 `v1.1.0` 指向同一提交）；
+- 克隆与核对：
 
 ```bash
-# 1. 在代码托管平台新建空仓库（不要勾选初始化 README），得到仓库地址
-# 2. 关联并推送（示例地址需替换为真实地址）
+git clone https://github.com/2006655/online-exam-system.git
 cd online-exam-system
-git remote add origin https://gitee.com/<your-account>/online-exam-system.git
-git push -u origin main
-git push origin --tags
+git rev-list --count HEAD   # 27
+git tag                     # v1.0.0  v1.1.0
+git log --oneline --graph   # 按模块分批的提交链
 ```
 
-> 缺少远程链接不影响课程验收的功能与文档部分；仓库链接栏应填推送后的真实地址，不得填写示例地址。
+> 交付包内 `.git` 与远程 `main` 指向同一提交，离线核对与在线浏览结果一致。
